@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Ақорда Парк{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block nav %}
+{% with n=request.resolver_match.url_name %}
+<header class="topbar"><div class="wrap bar">
+  <a class="logo" href="{% url 'landing' %}">{% include "booking/_logo.html" %}<span>АҚОРДА <b>ПАРК</b></span></a>
+  <button class="burger" type="button" aria-label="Мәзір" onclick="document.body.classList.toggle('menu-open')">☰</button>
+  <nav class="menu">
+  {% if user.is_authenticated %}
+    {% if is_manager %}
+      <a class="{% if n == 'staff_home' %}on{% endif %}" href="{% url 'staff_home' %}">Шолу</a>
+      <a class="{% if n == 'staff_drivers' or n == 'staff_driver_detail' %}on{% endif %}" href="{% url 'staff_drivers' %}">Тіркеулер{% if pending_count %}<span class="dot">{{ pending_count }}</span>{% endif %}</a>
+      <a class="{% if n == 'spot_list' %}on{% endif %}" href="{% url 'spot_list' %}">Схема</a>
+      <a class="{% if n == 'staff_spots' %}on{% endif %}" href="{% url 'staff_spots' %}">Орындар</a>
+      <a class="{% if n == 'booking_list' %}on{% endif %}" href="{% url 'booking_list' %}">Брондар</a>
+      <a href="/admin/">Admin</a>
+    {% else %}
+      <a class="{% if n == 'driver_home' %}on{% endif %}" href="{% url 'driver_home' %}">Кабинет</a>
+      <a class="{% if n == 'spot_list' %}on{% endif %}" href="{% url 'spot_list' %}">Тұрақ схемасы</a>
+      <a class="{% if n == 'booking_create' %}on{% endif %}" href="{% url 'booking_create' %}">Брондау</a>
+      <a class="{% if n == 'booking_list' %}on{% endif %}" href="{% url 'booking_list' %}">Менің брондарым</a>
+    {% endif %}
+    <span class="who">{{ user.first_name|default:user.username }} · {% if is_manager %}Әкімші{% else %}Жүргізуші{% endif %}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="lnk">Шығу</button></form>
+  {% else %}
+    <a href="{% url 'driver_login' %}">Жүргізуші</a><a href="{% url 'staff_login' %}">Әкімші</a>
+    <a class="btn sm" href="{% url 'register' %}">Тіркелу</a>
+  {% endif %}
+  </nav>
+</div></header>
+{% endwith %}
+{% endblock %}
+{% if messages %}<div class="wrap toasts">{% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+<main class="wrap">{% block content %}{% endblock %}</main>
+{% block footer %}<footer><div class="wrap">Ақорда Парк · оқу жобасы. Ресми мемлекеттік сервис емес, демонстрациялық деректермен жұмыс істейді.</div></footer>{% endblock %}
+<script>setTimeout(function(){document.querySelectorAll('.toast.success').forEach(function(t){t.style.display='none'})},6000)</script>
+</body>
+</html>

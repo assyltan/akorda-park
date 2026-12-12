@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><div class="mute" style="letter-spacing:.3em;font-size:.75rem">АҚОРДА ПАРК</div><h1>Тұрақ схемасы</h1></div></div>
+<form method="get" class="card filters">
+  <div><label>Іздеу (нөмір, сипаттама)</label><input name="q" value="{{ q }}" placeholder="A-02"></div>
+  <div><label>Санаты</label><select name="category"><option value="">Барлығы</option>{% for c in categories %}<option value="{{ c.id }}" {% if cat == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div><label>Мәртебесі</label><select name="state"><option value="">Барлығы</option>{% for v,l in state_choices %}<option value="{{ v }}" {% if state == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div><label>Басталуы</label><input type="datetime-local" name="start" value="{{ start }}"></div>
+  <div><label>Аяқталуы</label><input type="datetime-local" name="end" value="{{ end }}"></div>
+  <div class="row"><button class="btn">Көрсету</button><a class="btn ghost" href="{% url 'spot_list' %}">Тазалау</a></div>
+</form>
+<div class="legend">
+  <span class="chip"><i class="i-free"></i>Бос (жұмыс істейді): {{ counts.free }}</span>
+  <span class="chip"><i class="i-busy"></i>Брондалған / бос емес: {{ counts.busy }}</span>
+  <span class="chip"><i class="i-maintenance"></i>Жөндеуде: {{ counts.maintenance }}</span>
+  <span class="chip"><i class="i-closed"></i>Жабық: {{ counts.closed }}</span>
+</div>
+{% if not is_manager and not can_book %}<div class="banner">Брондау тіркеуіңіз расталғаннан кейін ашылады. Қазір схеманы көруге болады.</div>{% endif %}
+<div class="lot">
+  <div class="gate"><span>▼ Кіру · Въезд</span><span>Таңдалған уақыт: {{ start_label }} → {{ end_label }}</span><span>Шығу · Выезд ▲</span></div>
+  {% for z in zones %}
+  <section class="zone"><div class="zone-head"><h3>{{ z.category.name }}</h3><span class="mute">{{ z.category.hourly_price }} ₸/сағ · бос: {{ z.free }}</span></div>
+    <div class="bays">
+    {% for s in z.spots %}
+      {% if s.state == 'free' and can_book %}
+      <a class="bay free" href="{% url 'booking_create' %}?spot={{ s.id }}&start={{ start }}&end={{ end }}" title="{{ s.description }}"><span class="num">{{ s.number }}</span><span class="st">Бос</span></a>
+      {% else %}
+      <div class="bay {{ s.state }}" title="{{ s.description }}"><span class="num">{{ s.number }}</span>
+        {% if s.state == 'busy' %}{% include "booking/_car.html" %}<span class="st">Брондалған</span>{% if s.booking %}<span class="who2">{{ s.booking.user.first_name|default:s.booking.user.username }}</span>{% endif %}
+        {% elif s.state == 'free' %}<span class="st">Бос</span>
+        {% elif s.state == 'maintenance' %}<span class="st">Жөндеуде</span>
+        {% else %}<span class="st">Жабық</span>{% endif %}</div>
+      {% endif %}
+    {% endfor %}
+    </div></section>
+  {% empty %}<p class="mute" style="padding:1rem">Орындар табылмады.</p>{% endfor %}
+</div>
+{% endblock %}

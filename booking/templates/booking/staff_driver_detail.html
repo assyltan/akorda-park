@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><a href="{% url 'staff_drivers' %}">← Тізімге</a><h1>{{ p.user.first_name|default:p.user.username }}</h1></div><span class="badge b-{{ p.verification }}" style="font-size:.95rem">{{ p.get_verification_display }}</span></div>
+<div class="grid g2" style="align-items:start">
+<div class="card"><h3>Тіркеу деректері</h3><dl class="kv">
+<dt>Логин</dt><dd>{{ p.user.username }}</dd><dt>Мекеме</dt><dd>{{ p.organization|default:"—" }}</dd><dt>Лауазымы</dt><dd>{{ p.position|default:"—" }}</dd>
+<dt>Кімнің жүргізушісі</dt><dd>{{ p.principal|default:"—" }}</dd><dt>Құжат №</dt><dd>{{ p.document_number|default:"—" }}</dd>
+<dt>Көлік нөмірі</dt><dd>{{ p.car_number|default:"—" }}</dd><dt>Телефон</dt><dd>{{ p.phone|default:"—" }}</dd><dt>Тіркелген күні</dt><dd>{{ p.user.date_joined|date:"d.m.Y H:i" }}</dd>
+{% if p.reject_reason %}<dt>Бас тарту себебі</dt><dd>{{ p.reject_reason }}</dd>{% endif %}</dl></div>
+<div class="card"><h3>Шешім</h3>
+<form method="post" action="{% url 'staff_driver_verify' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'staff_drivers' %}">
+ <div class="row"><button name="action" value="approve" class="btn">Растау</button>{% if p.verification != 'pending' %}<button name="action" value="reset" class="btn ghost">Қайта тексеруге</button>{% endif %}</div></form>
+<div class="divider"></div>
+<form method="post" action="{% url 'staff_driver_verify' p.pk %}">{% csrf_token %}<input type="hidden" name="action" value="reject">
+ <div class="field"><label>Бас тарту себебі</label><input name="reason" placeholder="Мысалы: құжат нөмірі сәйкес емес"></div><button class="btn red">Қабылдамау</button></form></div>
+</div>
+<div class="card tw"><h3>Соңғы брондар</h3><table><tr><th>Орын</th><th>Уақыты</th><th>Жолаушылар</th><th>Мәртебесі</th></tr>
+{% for b in bookings %}<tr><td>{{ b.spot.number }}</td><td>{{ b.start|date:"d.m.Y H:i" }} → {{ b.end|date:"H:i" }}</td><td>{{ b.passengers|default:"—"|linebreaksbr }}</td><td><span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4" class="mute">Брондар жоқ.</td></tr>{% endfor %}</table></div>{% endblock %}

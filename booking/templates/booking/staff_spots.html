@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><h1>Тұрақ орындарын басқару</h1><a class="btn" href="{% url 'spot_create' %}">+ Орын қосу</a></div>
+<form method="get" class="card filters"><div><label>Іздеу</label><input name="q" value="{{ q }}"></div><div><button class="btn">Іздеу</button></div></form>
+<div class="card tw"><table><tr><th>Орын</th><th>Санаты</th><th>Мәртебесі</th><th>Сипаттама</th><th></th></tr>
+{% for s in spots %}<tr><td><b>{{ s.number }}</b></td><td>{{ s.category }}</td>
+<td><form method="post" action="{% url 'spot_status' s.id %}">{% csrf_token %}<select name="status" onchange="this.form.submit()" style="width:auto">{% for v,l in statuses %}<option value="{{ v }}" {% if s.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form></td>
+<td class="mute">{{ s.description }}</td><td><a class="btn ghost sm" href="{% url 'spot_update' s.id %}">Өңдеу</a> <a class="btn red sm" href="{% url 'spot_delete' s.id %}">Жою</a></td></tr>
+{% empty %}<tr><td colspan="5" class="mute">Орындар жоқ.</td></tr>{% endfor %}</table></div>{% endblock %}

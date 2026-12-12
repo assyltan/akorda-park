@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><div class="mute" style="letter-spacing:.3em;font-size:.75rem">ЖҮРГІЗУШІ КАБИНЕТІ</div><h1>Сәлем, {{ user.first_name|default:user.username }}</h1></div>
+{% if can_book %}<a class="btn" href="{% url 'spot_list' %}">Орын таңдау</a>{% endif %}</div>
+{% if profile.verification == 'approved' %}<div class="banner ok"><b>Тіркеу расталды.</b> Орындарды брондай аласыз.</div>
+{% elif profile.verification == 'rejected' %}<div class="banner bad"><b>Тіркеу қабылданбады.</b> Себебі: {{ profile.reject_reason|default:"көрсетілмеген" }}. Деректерді түзету үшін әкімшіге хабарласыңыз.</div>
+{% else %}<div class="banner"><b>Тексеруде.</b> Әкімші деректеріңізді қарап жатыр. Расталғанша брондау қолжетімсіз, схеманы көруге болады.</div>{% endif %}
+<div class="grid g3">
+  <div class="card stat"><div class="n">{{ active_count }}</div><div class="t">Белсенді / алдағы брондар</div></div>
+  <div class="card stat"><div class="n">{{ total_count }}</div><div class="t">Барлық брондар (тарих)</div></div>
+  <div class="card stat"><div class="n"><span class="badge b-{{ profile.verification }}" style="font-size:.9rem">{{ profile.get_verification_display }}</span></div><div class="t">Тіркеу мәртебесі</div></div>
+</div>
+<div class="grid g2" style="margin-top:1.2rem;align-items:start">
+  <div class="card"><h3>Менің деректерім</h3><dl class="kv">
+    <dt>Аты-жөні</dt><dd>{{ user.first_name|default:"—" }}</dd><dt>Мекеме</dt><dd>{{ profile.organization|default:"—" }}</dd>
+    <dt>Кімнің жүргізушісі</dt><dd>{{ profile.principal|default:"—" }}</dd><dt>Көлік нөмірі</dt><dd>{{ profile.car_number|default:"—" }}</dd>
+    <dt>Телефон</dt><dd>{{ profile.phone|default:"—" }}</dd></dl></div>
+  <div class="card"><h3>Алдағы брондар</h3>
+    {% for b in upcoming %}<div class="row sp" style="padding:.6rem 0;border-top:1px solid rgba(255,255,255,.08)"><div><b>{{ b.spot.number }}</b> <span class="mute">· {{ b.spot.category }}</span><br><span class="mute">{{ b.start|date:"d.m.Y H:i" }} → {{ b.end|date:"H:i" }}</span></div><span class="badge b-active">{{ b.get_status_display }}</span></div>
+    {% empty %}<p class="mute">Алдағы брондар жоқ.</p>{% endfor %}
+    <a class="btn ghost sm" href="{% url 'booking_list' %}">Барлығы</a></div>
+</div>{% endblock %}

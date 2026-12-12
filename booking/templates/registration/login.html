@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Кіру · Ақорда Парк{% endblock %}
+{% block nav %}{% endblock %}{% block body_class %}auth{% endblock %}{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth-split">
+  <aside class="auth-brand">
+    {% include "booking/_logo.html" %}
+    <div class="mute" style="letter-spacing:.3em;margin-top:1rem;font-size:.78rem">АҚОРДА ПАРК</div>
+    {% if portal == 'staff' %}<h1>Әкімші порталы</h1><p class="mute">Жүргізушілердің тіркеуін тексеру, тұрақ орындарының мәртебесін және брондарды басқару.</p>
+    {% else %}<h1>Жүргізуші порталы</h1><p class="mute">Депутаттың немесе лауазымды тұлғаның жүргізушісі үшін тұрақ орнын брондау.</p>{% endif %}
+    <p><a href="{% url 'landing' %}">← Басты бет</a></p>
+  </aside>
+  <section class="auth-panel"><div class="card">
+    <h2>Кіру</h2>
+    <form method="post">{% include "booking/_form.html" %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn block">Кіру</button></form>
+    <div class="divider"></div>
+    {% if portal == 'staff' %}<p class="mute">Жүргізушісіз бе? <a href="{% url 'driver_login' %}">Жүргізуші порталы</a></p>
+    {% else %}<p class="mute">Есептік жазба жоқ па? <a href="{% url 'register' %}">Тіркелу</a><br>Әкімші ме? <a href="{% url 'staff_login' %}">Әкімші порталы</a></p>{% endif %}
+  </div></section>
+</div>
+{% endblock %}

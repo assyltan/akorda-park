@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><h1>Жүргізушілерді тіркеу</h1></div>
+<form method="get" class="card filters">
+  <div><label>Іздеу (аты, мекеме, нөмір, депутат)</label><input name="q" value="{{ q }}"></div>
+  <div><label>Мәртебесі</label><select name="status"><option value="">Барлығы</option>{% for v,l in status_choices %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div><button class="btn">Сүзу</button></div>
+</form>
+<div class="card tw"><table>
+<tr><th>Жүргізуші</th><th>Мекеме</th><th>Кімнің жүргізушісі</th><th>Көлік</th><th>Мәртебесі</th><th></th></tr>
+{% for p in profiles %}<tr><td><b>{{ p.user.first_name|default:p.user.username }}</b><br><span class="mute">{{ p.user.username }}</span></td><td>{{ p.organization }}</td><td>{{ p.principal }}</td><td>{{ p.car_number }}</td>
+<td><span class="badge b-{{ p.verification }}">{{ p.get_verification_display }}</span></td><td><a class="btn ghost sm" href="{% url 'staff_driver_detail' p.pk %}">Ашу</a></td></tr>
+{% empty %}<tr><td colspan="6" class="mute">Жүргізушілер табылмады.</td></tr>{% endfor %}
+</table></div>{% endblock %}

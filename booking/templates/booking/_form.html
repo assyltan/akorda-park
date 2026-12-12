@@ -1,0 +1,3 @@
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="err">{{ form.non_field_errors }}</div>{% endif %}
+{% for f in form %}<div class="field"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<div class="helptext">{{ f.help_text|safe }}</div>{% endif %}{{ f.errors }}</div>{% endfor %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><div class="mute" style="letter-spacing:.3em;font-size:.75rem">ӘКІМШІ ПАНЕЛІ</div><h1>Шолу</h1></div><a class="btn" href="{% url 'staff_drivers' %}?status=pending">Тексеруді бастау</a></div>
+<div class="grid g4">
+  <div class="card stat"><div class="n">{{ stats.pending }}</div><div class="t">Тексеруді күтіп тұр</div></div>
+  <div class="card stat"><div class="n">{{ stats.approved }}</div><div class="t">Расталған жүргізушілер</div></div>
+  <div class="card stat"><div class="n">{{ stats.now }}</div><div class="t">Қазір брондалған орындар</div></div>
+  <div class="card stat"><div class="n">{{ stats.upcoming }}</div><div class="t">Алдағы брондар</div></div>
+</div>
+<div class="grid g3"><div class="card stat"><div class="n">{{ stats.working }}</div><div class="t">Жұмыс істейтін орын</div></div>
+<div class="card stat"><div class="n">{{ stats.maintenance }}</div><div class="t">Жөндеуде</div></div><div class="card stat"><div class="n">{{ stats.closed }}</div><div class="t">Жабық</div></div></div>
+<div class="grid g2" style="align-items:start">
+ <div class="card"><h3>Жаңа өтінімдер</h3>
+  {% for p in pending %}<div class="row sp" style="padding:.6rem 0;border-top:1px solid rgba(255,255,255,.08)"><div><b>{{ p.user.first_name|default:p.user.username }}</b><br><span class="mute">{{ p.organization }} · {{ p.car_number }}</span></div><a class="btn sm" href="{% url 'staff_driver_detail' p.pk %}">Тексеру</a></div>
+  {% empty %}<p class="mute">Жаңа өтінімдер жоқ.</p>{% endfor %}</div>
+ <div class="card"><h3>Соңғы брондар</h3>
+  {% for b in recent %}<div style="padding:.6rem 0;border-top:1px solid rgba(255,255,255,.08)"><b>{{ b.spot.number }}</b> · {{ b.user.first_name|default:b.user.username }}<br><span class="mute">{{ b.start|date:"d.m H:i" }} → {{ b.end|date:"H:i" }}</span> <span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span></div>
+  {% empty %}<p class="mute">Брондар жоқ.</p>{% endfor %}</div>
+</div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid g2" style="align-items:start">
+<div class="card"><h2>{{ title }}</h2>
+<form method="post" novalidate>{% include "booking/_form.html" %}<div class="row"><button class="btn">Сақтау</button><a class="btn ghost" href="{% url back %}">Артқа</a></div></form></div>
+{% if booking_form %}<div class="card"><h3>Брондау ережелері</h3>
+<ul class="mute"><li>Тек жұмыс істеп тұрған орын брондалады.</li><li>Таңдалған уақытта орын бос болуы керек.</li><li>Өткен уақытқа брондауға болмайды.</li><li>Жолаушылардың аты-жөні мен құжат нөмірін көрсетіңіз: тексеру кезінде қажет болады.</li><li>Құны сағаттық бағамен есептеледі.</li></ul></div>{% endif %}
+</div>{% endblock %}

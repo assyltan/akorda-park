@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Тіркелу · Ақорда Парк{% endblock %}
+{% block nav %}{% endblock %}{% block body_class %}auth{% endblock %}{% block footer %}{% endblock %}
+{% block content %}
+<div class="auth-split">
+  <aside class="auth-brand">
+    {% include "booking/_logo.html" %}
+    <h1>Жүргізушіні тіркеу</h1>
+    <p class="mute">Деректер әкімшіге тексеруге жіберіледі. Тіркеу расталғанға дейін брондау ашылмайды. Жолаушылар туралы мәліметті әр брон кезінде көрсетесіз.</p>
+    <p class="mute">Оқу жобасы: нақты жеке деректерді енгізбеңіз, ойдан шығарылған мәндерді қолданыңыз.</p>
+    <p><a href="{% url 'landing' %}">← Басты бет</a></p>
+  </aside>
+  <section class="auth-panel"><div class="card">
+    <h2>Тіркелу</h2>
+    <form method="post" novalidate>{% include "booking/_form.html" %}<button class="btn block">Өтінім жіберу</button></form>
+    <p class="mute" style="margin-top:1rem">Тіркелгенсіз бе? <a href="{% url 'driver_login' %}">Кіру</a></p>
+  </div></section>
+</div>
+{% endblock %}

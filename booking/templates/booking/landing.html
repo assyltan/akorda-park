@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="emb">{% include "booking/_logo.html" %}</div>
+  <div class="eyebrow">РЕСПУБЛИКАЛЫҚ МАҢЫЗЫ БАР АУМАҚ · АСТАНА</div>
+  <h1>АҚОРДА ПАРК</h1>
+  <p>Резиденция маңындағы тұрақ орындарын брондаудың жабық жүйесі. Депутаттар мен лауазымды тұлғалардың жүргізушілері үшін: тіркеу, тексеру және уақыт бойынша брондау.</p>
+  <div class="row" style="justify-content:center"><a class="btn" href="{% url 'register' %}">Жүргізуші ретінде тіркелу</a><a class="btn ghost" href="{% url 'driver_login' %}">Кіру</a></div>
+</section>
+<div class="grid g2">
+  <a class="card portal" href="{% url 'driver_login' %}"><div class="ico">🚘</div><h3>Жүргізуші порталы</h3><p class="mute">Депутаттың немесе лауазымды тұлғаның жүргізушісі: тіркелу, тұрақ схемасын көру, орын брондау, жолаушыларды көрсету.</p><span class="gold">Кіру →</span></a>
+  <a class="card portal" href="{% url 'staff_login' %}"><div class="ico">🛡️</div><h3>Әкімші порталы</h3><p class="mute">Тіркелген жүргізушілерді, құжаттары мен көлігін тексеру, орындар мәртебесін және барлық брондарды басқару.</p><span class="gold">Кіру →</span></a>
+</div>
+<div class="divider"></div>
+<h2>Қалай жұмыс істейді</h2>
+<div class="grid g3 steps">
+  <div class="card"><div class="n">01</div><h3>Тіркеу</h3><p class="mute">Жүргізуші аты-жөнін, мекемесін, кімді алып жүретінін, көлік нөмірі мен құжат нөмірін көрсетеді.</p></div>
+  <div class="card"><div class="n">02</div><h3>Тексеру</h3><p class="mute">Әкімші деректерді тексеріп, тіркеуді растайды немесе себебін көрсетіп қабылдамайды.</p></div>
+  <div class="card"><div class="n">03</div><h3>Брондау</h3><p class="mute">Тек расталған жүргізуші, тек жұмыс істеп тұрған және бос орынды таңдалған уақытқа брондай алады.</p></div>
+</div>
+{% endblock %}
